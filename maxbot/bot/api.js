@@ -751,6 +751,7 @@ app.delete('/api/attachments', (req, res) => {
 
 export function startApiServer(handleUpdateMax, WH_PARAM) {
     app.post(WH_PARAM.path, handleUpdateMax);
+    app.get(WH_PARAM.path, handleUpdateMax);
     // app.post(WH_PARAM.path, (req, res) => { res.send('test'); });
 
     app.listen(PORT, () => {
