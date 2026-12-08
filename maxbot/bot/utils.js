@@ -40,7 +40,7 @@ export function checkUser(user) {
         });
 
         let upd = {}
-        if (userName != dbUser.username) { upd.username = userName }
+        if (!!userName && userName != dbUser.username ) { upd.username = userName }
         if (user.first_name != dbUser.first_name) { upd.first_name = user.first_name }
         if (user.last_name != dbUser.last_name) { upd.last_name = user.last_name }
         if (!!user.avatar_url && user.avatar_url != dbUser.avatar_url) { upd.avatar_url = user.avatar_url }

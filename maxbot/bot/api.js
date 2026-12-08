@@ -92,7 +92,8 @@ app.use((req, res, next) => {
 });
 
 app.use((req, res, next) => {
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+    const xff = req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? req.ip;
+    console.log(`[${new Date().toISOString()}] ${xff} ${req.method} ${req.originalUrl}`);
     next();
 });
 
@@ -750,6 +751,7 @@ app.delete('/api/attachments', (req, res) => {
 
 export function startApiServer(handleUpdateMax, WH_PARAM) {
     app.post(WH_PARAM.path, handleUpdateMax);
+    // app.post(WH_PARAM.path, (req, res) => { res.send('test'); });
 
     app.listen(PORT, () => {
         console.log(`WEBHOOK: ${JSON.stringify(WH_PARAM)}`);

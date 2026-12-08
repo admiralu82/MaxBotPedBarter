@@ -12,7 +12,7 @@ export const bot = new Bot(process.env.BOT_TOKEN);
 const WH_PARAM = {
     domain: process.env.WEBHOOK_DOMAIN,
     path: `/webhook/${Webhook.generateTokenRelatedHash(process.env.BOT_TOKEN)}`,
-    secret: process.env.WEBHOOK_SECRET
+    secret: process.env.WEBHOOK_SECRET ?? Webhook.generateTokenRelatedHash(process.env.BOT_TOKEN),
 }
 // Регистрируем webhook в MAX и получаем готовый (req, res)-колбэк
 const handleUpdate = await bot.createWebhook({
@@ -121,4 +121,5 @@ bot.on('bot_started', async (ctx) => {
 
 // Запуск API сервера
 startApiServer(handleUpdate, WH_PARAM);
+ 
 console.log('Бот запущен');
