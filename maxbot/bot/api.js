@@ -751,7 +751,14 @@ app.delete('/api/attachments', (req, res) => {
 
 export function startApiServer(handleUpdateMax, WH_PARAM) {
     app.post(WH_PARAM.path, handleUpdateMax);
-    app.get(WH_PARAM.path, handleUpdateMax);
+    app.get(WH_PARAM.path, (req, res) => {
+        const secret = req.headers['x-max-bot-api-secret'] ?? "asd;fkajsdfljqweiojqwepfoijqwflaskdjflasdf"
+        if (secret !== WH_PARAM.secret) {
+            console.warn(`[WEBHOOK] Попытка GET с неверным секретом: ${secret}`);
+            return res.status(403).send('Forbidden');
+        }
+        res.status(200).send('Webhook is active');
+    });
     // app.post(WH_PARAM.path, (req, res) => { res.send('test'); });
 
     app.listen(PORT, () => {
